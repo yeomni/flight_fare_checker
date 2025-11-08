@@ -1,6 +1,6 @@
 # flight_fare_checker
 
-ICN(인천국제공항)을 출발지로 하는 최저가 항공권을 조회하는 간단한 CLI 도구입니다. Kiwi.com의 Tequila API를 활용하며 기본 통화는 KRW입니다.
+ICN(인천국제공항)을 출발지로 하는 최저가 항공권을 조회하는 macOS용 GUI 애플리케이션입니다. Kiwi.com의 Tequila API를 활용하며 기본 통화는 KRW입니다. (CLI 버전도 함께 제공됩니다.)
 
 ## 준비 사항
 
@@ -20,16 +20,36 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 사용법
+## GUI 실행 (macOS)
 
 ```bash
-python -m flight_fare_checker <도착지_공항코드> [옵션]
+python3 -m flight_fare_checker
+```
+
+- 실행 후 나타나는 창에서 도착지 공항 코드, 날짜, 옵션 등을 입력하고 `최저가 검색` 버튼을 클릭하세요.
+- `Tequila API 키` 입력란을 비워두면 환경 변수 `TEQUILA_API_KEY` 값을 사용합니다.
+
+### 독립 실행형 앱 번들 만들기 (선택 사항)
+
+pyinstaller를 사용하면 `.app` 번들을 생성해 더블클릭으로 실행할 수 있습니다.
+
+```bash
+pip install pyinstaller
+pyinstaller --name "FlightFareChecker" --windowed -m flight_fare_checker.gui
+```
+
+빌드가 완료되면 `dist/FlightFareChecker.app` 이 생성됩니다.
+
+## CLI 사용법
+
+```bash
+python3 -m flight_fare_checker.cli <도착지_공항코드> [옵션]
 ```
 
 예시:
 
 ```bash
-python -m flight_fare_checker NRT --date-from 2025-12-01 --date-to 2025-12-10 --max-stopovers 0
+python3 -m flight_fare_checker.cli NRT --date-from 2025-12-01 --date-to 2025-12-10 --max-stopovers 0
 ```
 
 주요 옵션:
